@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nikki Writes — A Quiet Defiance</title>
+    <meta name="description" content="Welcome to Nikki Writes. Read 'A Quiet Defiance' and profound autumn-themed stardust ink written exclusively by Nikki.">
+    
+    <!-- Theme Color for Phone Browsers -->
+    <meta name="theme-color" content="#1c110a">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dynamic Falling Autumn Leaves Animation Layer -->
+    <div class="falling-leaves-container" id="falling-leaves" aria-hidden="true"></div>
+
+    <!-- Background Ambient Glows (Autumn Colors) -->
+    <div class="ambient-glow glow-autumn-1"></div>
+    <div class="ambient-glow glow-autumn-2"></div>
+    <div class="ambient-glow glow-autumn-3"></div>
+
+    <!-- Navigation Header -->
+    <header class="glass-header" id="main-header">
+        <div class="header-container">
+            <a href="#" class="brand-logo" id="nav-brand">
+                <span class="logo-icon"><i class="fa-solid fa-feather-pointed"></i></span>
+                <span class="logo-text">Nikki Writes<span class="logo-dot">.</span></span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav-links desktop-only" id="main-navigation">
+                <button class="nav-tab active" data-tab="home">
+                    <i class="fa-solid fa-house-chimney"></i> Home
+                </button>
+                <button class="nav-tab" data-tab="poems">
+                    <i class="fa-solid fa-leaf"></i> Poems
+                </button>
+                <button class="nav-tab" data-tab="blog">
+                    <i class="fa-solid fa-book-open"></i> Blog
+                </button>
+                <button class="nav-tab" data-tab="about">
+                    <i class="fa-solid fa-mug-hot"></i> About Nikki
+                </button>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search golden verses, titles..." aria-label="Search posts">
+                    <button id="clear-search-btn" class="clear-btn hidden" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <!-- Admin Lock / Status Icon -->
+                <button class="admin-toggle-btn" id="admin-login-trigger" aria-label="Author Access">
+                    <i class="fa-solid fa-lock" id="admin-status-icon"></i>
+                    <span class="admin-badge hidden" id="admin-badge">Admin</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- PREMIUM MOBILE BOTTOM NAVIGATION BAR (Phone Optimized) -->
+    <nav class="mobile-bottom-nav glass-panel" id="mobile-bottom-nav">
+        <button class="bottom-nav-item active" data-tab="home" aria-label="Home">
+            <i class="fa-solid fa-house-chimney"></i>
+            <span>Home</span>
+        </button>
+        <button class="bottom-nav-item" data-tab="poems" aria-label="Poems">
+            <i class="fa-solid fa-leaf"></i>
+            <span>Poems</span>
+        </button>
+        <button class="bottom-nav-item" data-tab="blog" aria-label="Blog">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Stories</span>
+        </button>
+        <button class="bottom-nav-item" data-tab="about" aria-label="About">
+            <i class="fa-solid fa-mug-hot"></i>
+            <span>Nikki</span>
+        </button>
+        <button class="bottom-nav-item admin-trigger-mobile" id="mobile-admin-login-trigger" aria-label="Author Access">
+            <i class="fa-solid fa-key"></i>
+            <span>Author</span>
+        </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-container">
+
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="hero-banner">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="pulse-dot-autumn"></span> Poetic sanctuary & raw strength
+                    </div>
+                    <h1 class="hero-title">Where silent resilience meets <span class="gradient-text">autumn ink.</span></h1>
+                    <p class="hero-subtitle">
+                        Immerse yourself in authentic words penned exclusively by Nikki. Explore vulnerability that refuses to be buried, scatter maple hearts, and share your understanding.
+                    </p>
+                    <div class="hero-cta">
+                        <button class="btn-primary" id="cta-explore-poems">
+                            <i class="fa-solid fa-leaf"></i> Read Verse
+                        </button>
+                        <button class="btn-secondary" id="cta-explore-blogs">
+                            <i class="fa-solid fa-mug-saucer"></i> Explore Core
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-poems-count">0</span>
+                            <span class="stat-label">Autumn Poems</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-blogs-count">0</span>
+                            <span class="stat-label">Stories</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-likes-count">0</span>
+                            <span class="stat-label">Maple Hearts</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="art-card glass-panel">
+                        <img src="C:\Users\rahul\.gemini\antigravity\brain\1c6013e7-de45-4b95-9a0e-5259df3e2a78\autumn_poetry_cover_1778650180543.png" alt="Misty autumn bridge" class="hero-img" id="hero-artwork" onerror="this.src='https://images.unsplash.com/photo-1507371341162-763b5e419408?auto=format&fit=crop&w=600&q=80'">
+                        <div class="art-caption">
+                            <i class="fa-solid fa-quote-left"></i>
+                            <span>A quiet defiance. A breath that stays.</span>
+                        </div>
+                    </div>
+                    <div class="floating-bubble bubble-autumn-1"><i class="fa-solid fa-maple-leaf"></i></div>
+                    <div class="floating-bubble bubble-autumn-2"><i class="fa-solid fa-heart"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN CONTROLS BANNER (Visible only when logged in as Admin) -->
+        <section class="admin-dashboard-panel hidden glass-panel" id="admin-controls-section">
+            <div class="admin-panel-header">
+                <div class="admin-welcome">
+                    <div class="admin-avatar"><i class="fa-solid fa-feather"></i></div>
+                    <div>
+                        <h2 class="admin-title">Welcome back, Nikki!</h2>
+                        <p class="admin-desc">You hold the unique golden quill. Feel free to shape your cozy sanctuary.</p>
+                    </div>
+                </div>
+                <div class="admin-actions">
+                    <button class="btn-create-post" id="btn-open-create-modal">
+                        <i class="fa-solid fa-plus"></i> Publish New Piece
+                    </button>
+                    <button class="btn-logout" id="btn-admin-logout">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Lock Sanctuary
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORY & TAG FILTER BAR -->
+        <section class="filter-bar-section" id="filter-bar">
+            <div class="filter-header">
+                <h3 class="section-heading" id="current-view-title">Featured Autumn Ink</h3>
+                <div class="view-toggles desktop-only">
+                    <button class="layout-btn active" id="grid-view-btn" title="Grid Layout"><i class="fa-solid fa-border-all"></i></button>
+                    <button class="layout-btn" id="list-view-btn" title="List Layout"><i class="fa-solid fa-list"></i></button>
+                </div>
+            </div>
+            
+            <!-- Mobile Search Bar (Optimized for phone screens) -->
+            <div class="mobile-search-bar mobile-only">
+                <div class="search-box full-width">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="mobile-search-input" placeholder="Search verses or titles..." aria-label="Search posts">
+                    <button id="mobile-clear-search-btn" class="clear-btn hidden" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <div class="tag-filters" id="tag-filters-container">
+                <button class="tag-btn active" data-tag="all">All Leaves</button>
+                <button class="tag-btn" data-tag="Defiance">Defiance</button>
+                <button class="tag-btn" data-tag="Melancholy">Melancholy</button>
+                <button class="tag-btn" data-tag="Nature">Nature</button>
+                <button class="tag-btn" data-tag="Life">Life</button>
+                <button class="tag-btn" data-tag="Musings">Musings</button>
+            </div>
+        </section>
+
+        <!-- DYNAMIC POSTS GRID -->
+        <section class="posts-grid" id="posts-container">
+            <!-- Posts injected dynamically via JS -->
+            <div class="loading-state" id="posts-loading">
+                <i class="fa-solid fa-leaf fa-spin"></i>
+                <p>Gathering golden verses...</p>
+            </div>
+        </section>
+
+        <!-- EMPTY / NO RESULTS STATE -->
+        <div class="empty-state hidden" id="empty-results-state">
+            <i class="fa-solid fa-wind empty-icon"></i>
+            <h4>The autumn wind left no pages</h4>
+            <p>We couldn't find any writings matching your search criteria.</p>
+            <button class="btn-secondary mt-4" id="btn-reset-filters">Gather Fresh Leaves</button>
+        </div>
+
+        <!-- ABOUT NIKKI SECTION (Visible on About Tab) -->
+        <section class="about-section hidden glass-panel" id="about-section-container">
+            <div class="about-grid">
+                
+                <!-- Bespoke Autumn Typography Setup replacing generic portraits -->
+                <div class="about-typography-art">
+                    <div class="art-leaves-bg">
+                        <i class="fa-solid fa-maple-leaf leaf-fl-1"></i>
+                        <i class="fa-solid fa-leaf leaf-fl-2"></i>
+                        <i class="fa-solid fa-feather leaf-fl-3"></i>
+                    </div>
+                    <div class="typography-frame-content">
+                        <span class="typo-pretext">Unspoken Echoes</span>
+                        <h2 class="typo-name">Nikki</h2>
+                        <div class="typo-divider"></div>
+                        <span class="typo-subtext">Ink & Resilience</span>
+                    </div>
+                    <div class="about-glow"></div>
+                </div>
+
+                <div class="about-bio">
+                    <span class="tag-badge">The Mind Behind the Quill</span>
+                    <h2>Hello, I'm <span class="gradient-text">Nikki</span></h2>
+                    <p class="bio-lead">A voice of raw truth, deep resilience, and enduring autumn ink.</p>
+                    <p class="bio-text">
+                        Welcome to my private digital sanctum. I built <strong>Nikki Writes</strong> as a transparent testament to survival, transition, and absolute emotional authenticity.
+                    </p>
+                    <p class="bio-text">
+                        Every stanza posted comes directly from real life. While posting permissions are uniquely secured to my own keyboard, the sanctuary doors remain entirely open for you. Read, reflect, scatter hearts, and drop an echo if these verses reach a place you understand.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-btn" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="social-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-btn" title="Goodreads"><i class="fa-brands fa-goodreads-g"></i></a>
+                        <a href="#" class="social-btn" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="brand-logo">
+                    <span class="logo-icon"><i class="fa-solid fa-feather-pointed"></i></span>
+                    <span class="logo-text">Nikki Writes<span class="logo-dot">.</span></span>
+                </div>
+                <p class="footer-motto">Warm amber ink & defiant verses for the resilient spirit.</p>
+            </div>
+            <div class="footer-links desktop-only">
+                <span class="footer-title">Navigation</span>
+                <a href="#" class="footer-link" data-tab="home">Home</a>
+                <a href="#" class="footer-link" data-tab="poems">Poetry Grove</a>
+                <a href="#" class="footer-link" data-tab="blog">Cozy Blog</a>
+                <a href="#" class="footer-link" data-tab="about">About Nikki</a>
+            </div>
+            <div class="footer-access">
+                <span class="footer-title">Author Suite Access</span>
+                <p class="footer-note">Posting rights are fully preserved for Nikki. Globally accessible for reading and interacting.</p>
+                <button class="footer-admin-btn" id="footer-admin-trigger">
+                    <i class="fa-solid fa-key"></i> Passphrase Verification
+                </button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nikki Writes. Baked with rich brown hues and unyielding strength.</p>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS & OVERLAYS ================= -->
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div class="modal-backdrop hidden" id="login-modal-backdrop">
+        <div class="modal-card glass-panel modal-sm" id="login-modal-content">
+            <button class="modal-close-btn" id="close-login-modal" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="modal-header-centered">
+                <div class="modal-icon"><i class="fa-solid fa-lock"></i></div>
+                <h3>Author Verification</h3>
+                <p>Unlock the golden autumn quill to publish new poetry or journals.</p>
+            </div>
+
+            <form id="admin-login-form" class="modal-form">
+                <div class="form-group">
+                    <label for="admin-passcode">Passphrase</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="admin-passcode" placeholder="Enter passphrase..." required autocomplete="current-password">
+                        <button type="button" class="toggle-password" id="toggle-pass-visibility"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                    <span class="form-hint">Hint: Setup default passphrase is <strong>nikki123</strong></span>
+                </div>
+                <div class="error-banner hidden" id="login-error-msg">
+                    <i class="fa-solid fa-circle-exclamation"></i> Incorrect password. Only Nikki holds access.
+                </div>
+                <button type="submit" class="btn-primary full-width mt-4">
+                    <i class="fa-solid fa-unlock-keyhole"></i> Unlock Inkwell
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CREATE / EDIT POST MODAL -->
+    <div class="modal-backdrop hidden" id="post-modal-backdrop">
+        <div class="modal-card glass-panel modal-lg" id="post-modal-content">
+            <button class="modal-close-btn" id="close-post-modal" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="modal-header">
+                <h3 id="post-modal-title"><i class="fa-solid fa-pen-nib"></i> Publish Autumn Piece</h3>
+                <p>Share your warmth. Changes appear instantly in real-time.</p>
+            </div>
+
+            <form id="post-crud-form" class="modal-form grid-form">
+                <input type="hidden" id="post-edit-id">
+                
+                <div class="form-row mobile-col">
+                    <div class="form-group half">
+                        <label for="post-type">Writing Layout</label>
+                        <select id="post-type" required>
+                            <option value="poem">Poem (Preserved line breaks)</option>
+                            <option value="blog">Blog Narrative</option>
+                        </select>
+                    </div>
+                    <div class="form-group half">
+                        <label for="post-tag">Primary Theme</label>
+                        <select id="post-tag" required>
+                            <option value="Defiance">Defiance</option>
+                            <option value="Love">Love</option>
+                            <option value="Melancholy">Melancholy</option>
+                            <option value="Nature">Nature</option>
+                            <option value="Life">Life</option>
+                            <option value="Musings">Musings</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="post-title">Title</label>
+                    <input type="text" id="post-title" placeholder="e.g., Whispers of the Golden Canopy" required maxlength="120">
+                </div>
+
+                <div class="form-group">
+                    <label for="post-excerpt">Evocative Excerpt</label>
+                    <input type="text" id="post-excerpt" placeholder="A vivid teaser line for the browse card..." required maxlength="200">
+                </div>
+
+                <div class="form-group">
+                    <label>Cover Art Preset</label>
+                    <div class="cover-art-presets">
+                        <label class="cover-preset-card">
+                            <input type="radio" name="cover-preset" value="C:\Users\rahul\.gemini\antigravity\brain\1c6013e7-de45-4b95-9a0e-5259df3e2a78\autumn_poetry_cover_1778650180543.png" checked>
+                            <img src="C:\Users\rahul\.gemini\antigravity\brain\1c6013e7-de45-4b95-9a0e-5259df3e2a78\autumn_poetry_cover_1778650180543.png" alt="Misty autumn bridge">
+                            <span class="preset-label">Misty Path</span>
+                        </label>
+                        <label class="cover-preset-card">
+                            <input type="radio" name="cover-preset" value="C:\Users\rahul\.gemini\antigravity\brain\1c6013e7-de45-4b95-9a0e-5259df3e2a78\autumn_hero_art_1778650152804.png">
+                            <img src="C:\Users\rahul\.gemini\antigravity\theme\autumn_hero_art_1778650152804.png" alt="Swirling leaves quill">
+                            <span class="preset-label">Golden Quill</span>
+                        </label>
+                        <label class="cover-preset-card">
+                            <input type="radio" name="cover-preset" value="https://images.unsplash.com/photo-1507371341162-763b5e419408?auto=format&fit=crop&w=600&q=80">
+                            <img src="https://images.unsplash.com/photo-1507371341162-763b5e419408?auto=format&fit=crop&w=600&q=80" alt="Autumn Canopy">
+                            <span class="preset-label">Maple Grove</span>
+                        </label>
+                        <label class="cover-preset-card">
+                            <input type="radio" name="cover-preset" value="custom">
+                            <div class="custom-cover-ph"><i class="fa-solid fa-link"></i></div>
+                            <span class="preset-label">Custom Link</span>
+                        </label>
+                    </div>
+                    <input type="url" id="post-custom-cover" class="mt-2 hidden" placeholder="Paste remote image URL here...">
+                </div>
+
+                <div class="form-group">
+                    <div class="label-with-action">
+                        <label for="post-content">Manuscript Contents</label>
+                        <span class="form-hint" id="content-mode-hint"><i class="fa-solid fa-circle-info"></i> Stanzas and line breaks formatted directly.</span>
+                    </div>
+                    <textarea id="post-content" rows="10" placeholder="Unfold your warm syllables... Press Enter for line breaks." required></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="btn-cancel-post">Discard</button>
+                    <button type="submit" class="btn-primary" id="btn-save-post">
+                        <i class="fa-solid fa-paper-plane"></i> Publish Syllables
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FULL READING VIEW MODAL (Mobile optimized reading container) -->
+    <div class="modal-backdrop hidden" id="read-modal-backdrop">
+        <div class="modal-card glass-panel modal-xl reading-view-card" id="read-modal-content">
+            <button class="modal-close-btn fixed-close" id="close-read-modal" aria-label="Close reading view"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="reading-container">
+                <div class="read-cover-wrapper">
+                    <img src="" alt="Cover Artwork" id="read-cover-img" class="read-cover-img">
+                    <div class="read-cover-overlay">
+                        <span class="tag-badge" id="read-post-tag">Tag</span>
+                        <span class="type-badge" id="read-post-type">Type</span>
+                    </div>
+                </div>
+
+                <div class="read-body">
+                    <div class="read-meta-top">
+                        <span id="read-post-date"><i class="fa-regular fa-calendar"></i> Oct 14, 2026</span>
+                        <span class="read-author"><i class="fa-solid fa-feather-pointed"></i> By Nikki</span>
+                    </div>
+                    <h1 class="read-title" id="read-post-title">Post Title</h1>
+                    <p class="read-excerpt" id="read-post-excerpt">Excerpt string goes here...</p>
+                    
+                    <div class="read-divider"></div>
+
+                    <!-- Dynamic text container -->
+                    <div class="read-content" id="read-post-content"></div>
+
+                    <div class="read-footer-actions">
+                        <button class="like-action-btn" id="read-like-btn">
+                            <i class="fa-regular fa-heart" id="read-like-icon"></i>
+                            <span id="read-like-count">0</span> Maple Hearts
+                        </button>
+                        <div class="share-actions">
+                            <button class="btn-icon-only" id="btn-copy-link" title="Copy Link"><i class="fa-solid fa-link"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- COMMENTS SECTION -->
+                    <div class="comments-section">
+                        <div class="comments-header">
+                            <h3><i class="fa-regular fa-comments"></i> Reader Echoes (<span id="comments-count">0</span>)</h3>
+                            <p class="comments-subtitle">Leave your perspective or feeling below.</p>
+                        </div>
+
+                        <form id="comment-form" class="comment-form">
+                            <div class="form-row mobile-col">
+                                <div class="form-group half">
+                                    <input type="text" id="commenter-name" placeholder="Your Name" required maxlength="50">
+                                </div>
+                                <div class="form-group half">
+                                    <input type="text" id="commenter-role" placeholder="e.g., Poet / Supportive Heart" maxlength="40">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="comment-text" rows="3" placeholder="Share your heartfelt understanding..." required maxlength="500"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary small-btn self-end">
+                                <i class="fa-solid fa-feather"></i> Scatter Echo
+                            </button>
+                        </form>
+
+                        <div class="comments-list" id="comments-list-container">
+                            <!-- Injected comments -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-container hidden" id="toast-notification">
+        <div class="toast-icon" id="toast-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="toast-message" id="toast-msg">Successfully published piece!</div>
+    </div>
+
+    <!-- Javascript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
